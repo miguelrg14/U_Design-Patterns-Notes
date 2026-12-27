@@ -215,6 +215,7 @@ namespace DesignPatterns
             if (!rowOpen) return;
             GUILayout.FlexibleSpace();
             GUILayout.EndHorizontal();
+            GUILayout.Space(4f);
             rowOpen = false;
         }
 
@@ -458,6 +459,28 @@ namespace DesignPatterns
             }
         }
 
+        /// <summary>
+        /// Two links between the same boxes would share one route and hide each other. A decorator or a
+        /// composite both implements and holds the same type, so each link moves to its own side.
+        /// </summary>
+        private static void Separate(Vector2[] path, Diagram diagram, Diagram.Edge edge)
+        {
+            List<Diagram.Edge> twins = diagram.Edges.FindAll(e =>
+                e.From == edge.From && e.To == edge.To || e.From == edge.To && e.To == edge.From);
+            if (twins.Count < 2) return;
+            float shift = (twins.FindIndex(e => e.From == edge.From && e.Kind == edge.Kind) - (twins.Count - 1) * 0.5f) * 20f;
+
+            int last = path.Length - 1;
+            bool startsFlat = path[0].y == path[1].y, endsFlat = path[last - 1].y == path[last].y;
+            for (int i = 0; i <= last; i++)
+            {
+                bool inner = i > 0 && i < last;
+                if (endsFlat) path[i] += new Vector2(inner ? shift * 0.3f : 0f, shift * 0.6f);
+                else if (startsFlat) path[i] += new Vector2(i > 0 ? shift : 0f, i < last ? shift * 0.6f : 0f);
+                else path[i] += new Vector2(shift, inner ? shift * 0.4f : 0f);
+            }
+        }
+
         /// <summary>Orthogonal route between two boxes, keeping clear of the other boxes where the grid allows.</summary>
         private static void DrawLink(Rect area, Diagram diagram, Diagram.Edge edge)
         {
@@ -527,6 +550,8 @@ namespace DesignPatterns
                     };
                 }
             }
+
+            Separate(path, diagram, edge);
 
             Color color = LinkColor(edge.Kind);
             for (int i = 1; i < path.Length; i++)

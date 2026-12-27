@@ -9,6 +9,87 @@ EditorBuildSettings:
     path: Assets/DesignPatterns/_Common/Scenes/00_Menu.unity
     guid: 19fb0d625740c124da49386797fab6d3
   - enabled: 1
+    path: Assets/DesignPatterns/01_SingleResponsibility/01_SingleResponsibility.unity
+    guid: ea7d164963e77a84fa2988d9d44ed81b
+  - enabled: 1
+    path: Assets/DesignPatterns/02_OpenClosed/02_OpenClosed.unity
+    guid: cb8ca88e9ff7ab74eb7e274f3a6f7cf5
+  - enabled: 1
+    path: Assets/DesignPatterns/03_LiskovSubstitution/03_LiskovSubstitution.unity
+    guid: 44deb68389a137c4994400a95dbd3da1
+  - enabled: 1
+    path: Assets/DesignPatterns/04_InterfaceSegregation/04_InterfaceSegregation.unity
+    guid: 422352c358e76a04cbcfd4da388c32b1
+  - enabled: 1
+    path: Assets/DesignPatterns/05_DependencyInversion/05_DependencyInversion.unity
+    guid: fb7c6c54642a0904e9e80c063e097e03
+  - enabled: 1
     path: Assets/DesignPatterns/06_FactoryMethod/06_FactoryMethod.unity
     guid: 80b8a7f8f040efa429dd05093f322dc4
+  - enabled: 1
+    path: Assets/DesignPatterns/07_AbstractFactory/07_AbstractFactory.unity
+    guid: 12da3b66ee4ede142a9125f43dfe0cfe
+  - enabled: 1
+    path: Assets/DesignPatterns/08_Builder/08_Builder.unity
+    guid: a231a55a0f1a5d547ae693fc8d17806f
+  - enabled: 1
+    path: Assets/DesignPatterns/09_Prototype/09_Prototype.unity
+    guid: e319d6cff8b36d044a8a59e5e6ef9e51
+  - enabled: 1
+    path: Assets/DesignPatterns/10_Singleton/10_Singleton.unity
+    guid: 78552250b7a34bc4d9e7f4f2b286ff98
+  - enabled: 1
+    path: Assets/DesignPatterns/11_Adapter/11_Adapter.unity
+    guid: b0b2c79c72de27d49890643625c7ae98
+  - enabled: 1
+    path: Assets/DesignPatterns/12_Bridge/12_Bridge.unity
+    guid: 279cd608f49886145b4ccd4fa0730c9a
+  - enabled: 1
+    path: Assets/DesignPatterns/13_Composite/13_Composite.unity
+    guid: 940346681d067b74f8d1437d1deac3b5
+  - enabled: 1
+    path: Assets/DesignPatterns/14_Decorator/14_Decorator.unity
+    guid: 83c2e35ae0b3055459a8c9e0b7486a1d
+  - enabled: 1
+    path: Assets/DesignPatterns/15_Facade/15_Facade.unity
+    guid: a1cc4c664cc836443baf54f1d32f0630
+  - enabled: 1
+    path: Assets/DesignPatterns/16_Flyweight/16_Flyweight.unity
+    guid: 4afac4dad3bbc1949879abcfec624f98
+  - enabled: 1
+    path: Assets/DesignPatterns/17_Proxy/17_Proxy.unity
+    guid: 85ffdc89806f84d4e8a6e0f10b02f991
+  - enabled: 1
+    path: Assets/DesignPatterns/18_ChainOfResponsibility/18_ChainOfResponsibility.unity
+    guid: 090226b322718e041895e1fb141ea7cf
+  - enabled: 1
+    path: Assets/DesignPatterns/19_Command/19_Command.unity
+    guid: c112bbad14128524a9c3d0f2554c42ce
+  - enabled: 1
+    path: Assets/DesignPatterns/20_Iterator/20_Iterator.unity
+    guid: a53b55549c3b6d946989bb9d15c4ea2c
+  - enabled: 1
+    path: Assets/DesignPatterns/21_Mediator/21_Mediator.unity
+    guid: 2ed855c8fea9d044f80f60571b3d7f8c
+  - enabled: 1
+    path: Assets/DesignPatterns/22_Memento/22_Memento.unity
+    guid: 31610b0a23f70f344955dc17fe252d65
+  - enabled: 1
+    path: Assets/DesignPatterns/23_Observer/23_Observer.unity
+    guid: 8e94867b9c833f546a7d4da8102098f9
+  - enabled: 1
+    path: Assets/DesignPatterns/24_State/24_State.unity
+    guid: e105cf6eda7cd014686739955ad4ad35
+  - enabled: 1
+    path: Assets/DesignPatterns/25_Strategy/25_Strategy.unity
+    guid: 2343cf9d253dbf74891f645ef5088ad2
+  - enabled: 1
+    path: Assets/DesignPatterns/26_TemplateMethod/26_TemplateMethod.unity
+    guid: 413555bee9d044e4fbb8cbbca602f167
+  - enabled: 1
+    path: Assets/DesignPatterns/27_Visitor/27_Visitor.unity
+    guid: 329520fab631d0a41aac6ddd45a8c182
+  - enabled: 1
+    path: Assets/DesignPatterns/28_LanternKeep/28_LanternKeep.unity
+    guid: a013f986b76d7aa418ff69ff3066c15f
   m_configObjects: {}

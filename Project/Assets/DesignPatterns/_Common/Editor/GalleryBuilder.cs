@@ -47,6 +47,7 @@ namespace DesignPatterns.GalleryTools
 
             EditorBuildSettings.scenes = scenes.ToArray();
             AssetDatabase.SaveAssets();
+            GalleryDocs.WriteAll();
             Debug.Log("Gallery built: " + demos.Count + " demos and the menu.");
         }
 

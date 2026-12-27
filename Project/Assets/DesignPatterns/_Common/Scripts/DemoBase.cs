@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using UnityEngine;
 
 namespace DesignPatterns
@@ -76,6 +77,8 @@ namespace DesignPatterns
 
         private void Awake()
         {
+            // The texts are in English, so the numbers use its decimal point on any computer
+            CultureInfo.CurrentCulture = CultureInfo.InvariantCulture;
             DemoContent content = Describe();
             view = Camera.main;
             Stage = new Stage(transform, view, stageMaterial);

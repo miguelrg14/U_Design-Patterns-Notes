@@ -97,7 +97,7 @@ namespace DesignPatterns.GalleryTools
 
             yield return EnterPlayMode();
             yield return Wait(1f);
-            yield return Capture(folder + "/00_Menu.png");
+            yield return Capture(folder + "/00_Menu.jpg");
             yield return ExitPlayMode();
         }
 
@@ -114,7 +114,7 @@ namespace DesignPatterns.GalleryTools
                 yield return Wait(0.5f);
                 demo.RunShowcase();
                 yield return Wait(3f);
-                yield return Capture(folder + "/" + name + (mode == DemoMode.With ? "_with.png" : "_without.png"));
+                yield return Capture(folder + "/" + name + (mode == DemoMode.With ? "_with.jpg" : "_without.jpg"));
             }
 
             demo.ShowColumns(false);
@@ -165,10 +165,17 @@ namespace DesignPatterns.GalleryTools
 
         private static IEnumerator Capture(string path)
         {
-            File.Delete(path);
-            ScreenCapture.CaptureScreenshot(path);
-            while (!File.Exists(path)) yield return null;
+            // ScreenCapture only writes PNG
+            string png = path + ".png";
+            File.Delete(png);
+            ScreenCapture.CaptureScreenshot(png);
+            while (!File.Exists(png)) yield return null;
             yield return Wait(0.3f);
+            var image = new Texture2D(2, 2);
+            image.LoadImage(File.ReadAllBytes(png));
+            File.WriteAllBytes(path, image.EncodeToJPG(90));
+            Object.Destroy(image);
+            File.Delete(png);
         }
     }
 }
