@@ -1,0 +1,4 @@
+{
+    "name": "DesignPatterns.Demos",
+    "references": [ "DesignPatterns.Core" ]
+}

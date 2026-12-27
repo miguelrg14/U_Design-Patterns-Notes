@@ -1,0 +1,5 @@
+{
+    "name": "DesignPatterns.Editor",
+    "references": [ "DesignPatterns.Demos" ],
+    "includePlatforms": [ "Editor" ]
+}
