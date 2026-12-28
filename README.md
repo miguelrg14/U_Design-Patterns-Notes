@@ -1,6 +1,6 @@
 # U_Design-Patterns-Notes
 
-A playable gallery of the five **SOLID** principles and the 22 classic **design patterns**, made with Unity and C#.
+A playable gallery of the five **SOLID** principles, the 22 classic **design patterns** and eight **game patterns**, made with Unity and C#.
 Each one is a small game scene that runs **without** and **with** the idea, so you can see what breaks and what it fixes.
 
 ![Menu of the gallery](docs/screenshots/00_Menu.jpg)
@@ -95,6 +95,25 @@ Click a picture to read the notes of that demo, with both versions side by side.
 A small tower defence of five waves that uses seven patterns, each one for a need of the game: Facade, State, Command,
 Decorator, Strategy, Observer and Memento. Its notes also say which patterns were left out, and why.
 
+### Game patterns
+
+Not in the classic catalogue, but common inside games and engines.
+
+<table>
+<tr>
+<td align="center" valign="top" width="25%"><a href="Project/Assets/DesignPatterns/29_GameLoop/README.md"><img src="docs/screenshots/29_GameLoop_with.jpg" alt="Game Loop"></a><br><sub><b>29</b> · Game Loop</sub></td>
+<td align="center" valign="top" width="25%"><a href="Project/Assets/DesignPatterns/30_ObjectPool/README.md"><img src="docs/screenshots/30_ObjectPool_with.jpg" alt="Object Pool"></a><br><sub><b>30</b> · Object Pool</sub></td>
+<td align="center" valign="top" width="25%"><a href="Project/Assets/DesignPatterns/31_Component/README.md"><img src="docs/screenshots/31_Component_with.jpg" alt="Component"></a><br><sub><b>31</b> · Component</sub></td>
+<td align="center" valign="top" width="25%"><a href="Project/Assets/DesignPatterns/32_EventQueue/README.md"><img src="docs/screenshots/32_EventQueue_with.jpg" alt="Event Queue"></a><br><sub><b>32</b> · Event Queue</sub></td>
+</tr>
+<tr>
+<td align="center" valign="top" width="25%"><a href="Project/Assets/DesignPatterns/33_DirtyFlag/README.md"><img src="docs/screenshots/33_DirtyFlag_with.jpg" alt="Dirty Flag"></a><br><sub><b>33</b> · Dirty Flag</sub></td>
+<td align="center" valign="top" width="25%"><a href="Project/Assets/DesignPatterns/34_DoubleBuffer/README.md"><img src="docs/screenshots/34_DoubleBuffer_with.jpg" alt="Double Buffer"></a><br><sub><b>34</b> · Double Buffer</sub></td>
+<td align="center" valign="top" width="25%"><a href="Project/Assets/DesignPatterns/35_SpatialPartition/README.md"><img src="docs/screenshots/35_SpatialPartition_with.jpg" alt="Spatial Partition"></a><br><sub><b>35</b> · Spatial Partition</sub></td>
+<td align="center" valign="top" width="25%"><a href="Project/Assets/DesignPatterns/36_ServiceLocator/README.md"><img src="docs/screenshots/36_ServiceLocator_with.jpg" alt="Service Locator"></a><br><sub><b>36</b> · Service Locator</sub></td>
+</tr>
+</table>
+
 ## How to run it
 
 - **Unity 6000.7.0f1**, Universal Render Pipeline. Add the `Project` folder in Unity Hub
@@ -155,8 +174,9 @@ a release on every `v*` tag. It needs the repository secrets `UNITY_LICENSE`, `U
 
 ## Further reading
 
-The list of patterns follows the [catalogue of Refactoring.Guru](https://refactoring.guru/design-patterns/catalog), a good
-place to read about them in depth. The examples, code, texts and diagrams here are original.
+The list of classic patterns follows the [catalogue of Refactoring.Guru](https://refactoring.guru/design-patterns/catalog), and
+the game patterns are all in [Game Programming Patterns](https://gameprogrammingpatterns.com/) by Robert Nystrom: two good places
+to read about them in depth. The examples, code, texts and diagrams here are original.
 
 ## Licence
 

@@ -92,4 +92,28 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/DesignPatterns/28_LanternKeep/28_LanternKeep.unity
     guid: a013f986b76d7aa418ff69ff3066c15f
+  - enabled: 1
+    path: Assets/DesignPatterns/29_GameLoop/29_GameLoop.unity
+    guid: 8bf73f30736f2df42bcdd51dce63c640
+  - enabled: 1
+    path: Assets/DesignPatterns/30_ObjectPool/30_ObjectPool.unity
+    guid: e2220e41a8a59f2499d8cfa5e7aaae9c
+  - enabled: 1
+    path: Assets/DesignPatterns/31_Component/31_Component.unity
+    guid: b4a42b2bb9c309e47835bbef3470007b
+  - enabled: 1
+    path: Assets/DesignPatterns/32_EventQueue/32_EventQueue.unity
+    guid: 63bbc53c9d531494ba3753f5b7281622
+  - enabled: 1
+    path: Assets/DesignPatterns/33_DirtyFlag/33_DirtyFlag.unity
+    guid: 0b486183df4e15d43a471d18291ccb62
+  - enabled: 1
+    path: Assets/DesignPatterns/34_DoubleBuffer/34_DoubleBuffer.unity
+    guid: 407454a4125cd8f41bb8c1bd4f4f6d5c
+  - enabled: 1
+    path: Assets/DesignPatterns/35_SpatialPartition/35_SpatialPartition.unity
+    guid: d2cc01e19a8688446a8abe2292af3fd9
+  - enabled: 1
+    path: Assets/DesignPatterns/36_ServiceLocator/36_ServiceLocator.unity
+    guid: 800543e2e744df44aa7e5823f704c7f2
   m_configObjects: {}

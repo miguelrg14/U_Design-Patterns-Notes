@@ -77,7 +77,8 @@ namespace DesignPatterns
             if (n <= 5) return "SOLID PRINCIPLES";
             if (n <= 10) return "CREATIONAL PATTERNS";
             if (n <= 17) return "STRUCTURAL PATTERNS";
-            return n <= 27 ? "BEHAVIOURAL PATTERNS" : "CAPSTONE";
+            if (n <= 27) return "BEHAVIOURAL PATTERNS";
+            return n == 28 ? "CAPSTONE" : "GAME PATTERNS";
         }
 
         private void RefreshFilter()
