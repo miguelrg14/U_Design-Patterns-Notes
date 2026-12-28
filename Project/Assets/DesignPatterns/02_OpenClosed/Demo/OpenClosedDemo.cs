@@ -57,7 +57,7 @@ namespace DesignPatterns.D02_OpenClosed
             Stage.Add(PrimitiveType.Sphere, At(4, 4, 1.3f), Vector3.one * 0.4f, DemoUI.Hex(0xE8B894));
             orb = Stage.Add(PrimitiveType.Sphere, At(4, 4, 1.75f), Vector3.one * 0.3f, previewColor, "caster");
 
-            Stage.Frame(new Vector3(0f, 0f, 0f), 8.2f, 48f);
+            Stage.Frame(new Vector3(0f, 0f, 0.35f), 8.2f, 48f);
             Metric("previewed / hit", "0 / 0");
         }
 

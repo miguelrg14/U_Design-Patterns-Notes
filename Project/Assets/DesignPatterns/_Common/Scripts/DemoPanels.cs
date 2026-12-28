@@ -7,7 +7,7 @@ namespace DesignPatterns
 {
     /// <summary>
     /// Everything around the stage: texts and code on the left; diagram, metrics and log on the right;
-    /// mode switch on top; demo controls and navigation at the bottom.
+    /// name of the pattern and mode switch on top; demo controls and navigation at the bottom.
     /// Keys: N / PageDown next, B / PageUp previous, M menu, H panels, R reset, Tab switches mode.
     /// </summary>
     internal sealed class DemoPanels
@@ -22,6 +22,7 @@ namespace DesignPatterns
         private const float LeftWidth = 360f;
         private const float RightWidth = 440f;
         private const float NavHeight = 46f;
+        private const float HeadingHeight = 62f;
         private const float BoxWidth = 116f, BoxHeight = 42f, ColumnGap = 28f, RowGap = 24f;
         private const float DiagramWidth = BoxWidth * 3 + ColumnGap * 2;
         private const float FlashGap = 0.12f, FlashTime = 0.7f;
@@ -31,7 +32,7 @@ namespace DesignPatterns
         private static readonly string[] arrows = { "\u25B2", "\u25BA", "\u25BC", "\u25C4" };
 
         private readonly DemoContent content;
-        private readonly string subject;
+        private readonly string group;
         private readonly Action<Action> defer;
 
         private readonly List<string> waiting = new List<string>();
@@ -51,10 +52,10 @@ namespace DesignPatterns
         public Rect StageRect { get; private set; }
         public Rect CameraRect { get; private set; } = new Rect(0, 0, 1, 1);
 
-        public DemoPanels(DemoContent content, string subject, Action<Action> defer)
+        public DemoPanels(DemoContent content, string group, Action<Action> defer)
         {
             this.content = content;
-            this.subject = subject;
+            this.group = group;
             this.defer = defer;
         }
 
@@ -118,7 +119,7 @@ namespace DesignPatterns
 
             var summary = new GUIStyle(DemoUI.Body) { alignment = TextAnchor.UpperCenter, richText = false };
             float summaryHeight = summary.CalcHeight(new GUIContent(info.Summary), width - 24f);
-            float top = (content.Without != null ? 44f : 10f) + summaryHeight + 8f;
+            float top = HeadingHeight + (content.Without != null ? 38f : 4f) + summaryHeight + 8f;
             float bottom = controlsHeight + NavHeight + 16f;
             StageRect = new Rect(x, top, width, Mathf.Max(1f, screen.y - top - bottom));
             CameraRect = ShowColumns
@@ -130,6 +131,7 @@ namespace DesignPatterns
             DemoUI.DrawRect(new Rect(x, 0, width, top), strip);
             DemoUI.DrawRect(new Rect(x, screen.y - bottom, width, bottom), strip);
 
+            DrawHeading(x, width);
             DrawModeSwitch(x, width, mode, setMode);
             GUI.Label(new Rect(x + 12f, top - summaryHeight - 6f, width - 24f, summaryHeight), info.Summary, summary);
             DrawDemoControls(new Rect(x + 12f, screen.y - bottom + 6f, width - 24f, 600f), drawControls);
@@ -231,17 +233,29 @@ namespace DesignPatterns
             GUILayout.EndArea();
         }
 
+        /// <summary>The pattern is the subject of the demo, so its name stays on top even without the columns.</summary>
+        private void DrawHeading(float x, float width)
+        {
+            var caption = new GUIStyle(DemoUI.Caption) { alignment = TextAnchor.MiddleCenter };
+            var name = new GUIStyle(DemoUI.H1) { alignment = TextAnchor.MiddleCenter };
+            GUI.Label(new Rect(x, 8f, width, 14f), group, caption);
+            GUI.Label(new Rect(x, 22f, width, 38f), content.Title, name);
+        }
+
         private void DrawModeSwitch(float x, float width, DemoMode mode, Action<DemoMode> setMode)
         {
             if (content.Without == null) return;
-            const float chip = 150f;
+            float chip = Mathf.Min(260f, width * 0.5f - 12f);
+            var on = new GUIStyle(DemoUI.ChipOnStyle);
+            while (on.fontSize > 9 && on.CalcSize(new GUIContent("Without " + content.Title)).x > chip) on.fontSize--;
+            var off = new GUIStyle(DemoUI.ChipStyle) { fontSize = on.fontSize };
             float left = x + width * 0.5f - chip - 4f;
             for (int i = 0; i < 2; i++)
             {
                 var target = (DemoMode)i;
-                var rect = new Rect(left + i * (chip + 8f), 10f, chip, 30f);
-                string label = (target == DemoMode.With ? "With " : "Without ") + subject;
-                if (GUI.Button(rect, label, target == mode ? DemoUI.ChipOnStyle : DemoUI.ChipStyle) && target != mode)
+                var rect = new Rect(left + i * (chip + 8f), HeadingHeight + 4f, chip, 30f);
+                string label = (target == DemoMode.With ? "With " : "Without ") + content.Title;
+                if (GUI.Button(rect, label, target == mode ? on : off) && target != mode)
                     defer(() => setMode(target));
             }
         }
@@ -294,12 +308,11 @@ namespace DesignPatterns
         {
             DemoUI.DrawRect(column, DemoUI.Background);
             const float inner = LeftWidth - 36f;
-            var title = new GUIStyle(DemoUI.H2) { fontSize = 24, wordWrap = true };
             var body = new GUIStyle(DemoUI.Body) { richText = false };
 
             GUILayout.BeginArea(new Rect(column.x + 18f, column.y + 16f, inner, column.height - 24f));
             leftScroll = GUILayout.BeginScrollView(leftScroll, false, false, GUIStyle.none, GUIStyle.none);
-            GUILayout.Label(content.Title, title, GUILayout.Width(inner));
+            GUILayout.Label("SCENE", DemoUI.Caption);
             GUILayout.Space(6f);
             GUILayout.Label(content.Scenario, body, GUILayout.Width(inner));
             GUILayout.Space(12f);
@@ -432,7 +445,8 @@ namespace DesignPatterns
             var label = new GUIContent(node.Id);
             while (name.fontSize > 8 && name.CalcSize(label).x > r.width - 6f) name.fontSize--;
             GUI.Label(new Rect(r.x, r.y + 5f, r.width, 18f), label, name);
-            var role = new GUIStyle(DemoUI.Small) { fontSize = 10, alignment = TextAnchor.MiddleCenter, wordWrap = false };
+            var role = new GUIStyle(DemoUI.Small) { fontSize = 11, alignment = TextAnchor.MiddleCenter, wordWrap = false };
+            role.normal.textColor = DemoUI.Accent;
             GUI.Label(new Rect(r.x, r.y + 23f, r.width, 14f), node.Role, role);
 
             if (!acted.TryGetValue(node.Id, out int times)) return;

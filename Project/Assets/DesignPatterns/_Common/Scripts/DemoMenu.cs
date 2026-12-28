@@ -71,7 +71,7 @@ namespace DesignPatterns
             }
         }
 
-        private static string GroupOf(string number)
+        internal static string GroupOf(string number)
         {
             int.TryParse(number, out int n);
             if (n <= 5) return "SOLID PRINCIPLES";

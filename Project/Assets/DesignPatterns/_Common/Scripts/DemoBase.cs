@@ -83,7 +83,7 @@ namespace DesignPatterns
             view = Camera.main;
             Stage = new Stage(transform, view, stageMaterial);
             int number = int.Parse(GetType().Namespace.Substring("DesignPatterns.D".Length, 2));
-            panels = new DemoPanels(content, number <= 5 ? "principle" : "pattern", actions.Enqueue);
+            panels = new DemoPanels(content, DemoMenu.GroupOf(number.ToString()).TrimEnd('S'), actions.Enqueue);
             Mode = content.Without == null ? DemoMode.With : DemoMode.Without;
             Rebuild();
         }
